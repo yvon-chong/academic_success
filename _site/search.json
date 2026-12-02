@@ -21,10 +21,10 @@
     "text": "Daytime / Nighttime Attendance\n\n\nCode\nyes_no &lt;- c(\n    \"1\" = \"Daytime\",\n    \"0\" = \"Evening\"\n)\nday_night &lt;- data |&gt;\n    count(`Daytime/evening attendance`) |&gt;\n    mutate(\n        yes_no = unname(yes_no[as.character(`Daytime/evening attendance`)])\n    )\n\nggplot(day_night, aes(x=yes_no, y=n)) +\n    geom_col() + \n    labs(x= \"Attendance\", y=\"Number of students\")"
   },
   {
-    "objectID": "academic_success.html#gender-make-up-of-students",
-    "href": "academic_success.html#gender-make-up-of-students",
+    "objectID": "academic_success.html#gender-makeup-of-students",
+    "href": "academic_success.html#gender-makeup-of-students",
     "title": "Predict Students’ Dropout and Academic Success",
-    "section": "Gender make up of students",
-    "text": "Gender make up of students\n\n\nCode\nmf &lt;- c(\n    \"1\" = \"Male\",\n    \"0\" = \"Female\"\n)\n\ngender &lt;- data |&gt;\n    count(Gender) |&gt;\n    mutate(\n        mf = unname(mf[as.character(Gender)])\n    )\n\nggplot(gender, aes(x=mf, y=n)) +\n    geom_col() +\n    labs(x=\"Gender\", y=\"Number of students\")"
+    "section": "Gender makeup of students",
+    "text": "Gender makeup of students\n\n\nCode\nmf &lt;- c(\n    \"1\" = \"Male\",\n    \"0\" = \"Female\"\n)\n\ngender &lt;- data |&gt;\n    count(Gender) |&gt;\n    mutate(\n        mf = unname(mf[as.character(Gender)])\n    )\n\nggplot(gender, aes(x=mf, y=n)) +\n    geom_col() +\n    labs(x=\"Gender\", y=\"Number of students\")"
   }
 ]
