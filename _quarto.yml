@@ -1,5 +1,5 @@
 project:
-  title: "academic_success"
+  title: "Predict Students' Dropout and Academic Success"
   type: website
 <<<<<<< HEAD
 =======
@@ -12,7 +12,7 @@ format:
 >>>>>>> 936cbb9 (update yaml file to include website)
 
 website:
-  title: "academic-success"
+  title: "Predict Students' Dropout and Academic Success"
 
 format:
   html: default
