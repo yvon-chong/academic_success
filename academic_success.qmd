@@ -23,6 +23,7 @@ The dataset is comprised of 4424 individual students and contains 36 features. S
 library(tidyverse)
 library(ggplot2)
 library(knitr)
+library(scales)
 ```
 
 ```{r}
@@ -78,9 +79,46 @@ ggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +
 
 ```
 
-## Daytime / Nighttime Attendance
-
+### Proportion of gender makeup for each course
 ```{r}
+gender_proportions <- df |>
+  count(Course, Gender, name = "n") |>
+  group_by(Course) |>
+  mutate(proportion = n / sum(n)) |>
+  ungroup() |>
+  mutate(
+    course_name = unname(course_names[as.character(Course)]),
+    gender = case_when(
+      Gender == 1 ~ "Male",
+      Gender == 0 ~ "Female",
+      TRUE ~ NA_character_
+    )
+  ) |>
+  select(Course, course_name, gender, n, proportion)
+
+# gender_proportions
+
+# ggplot(gender_proportions,
+#        aes(x = reorder(course_name, n), y = proportion, fill = gender)) +
+#   geom_col() +
+#   coord_flip() +
+#   scale_y_continuous() +
+#   labs(x = "Course", y = "Proportion of students", fill = "Gender")
+
+ggplot(gender_proportions,
+       aes(x = reorder(course_name, n),
+           y = n,
+           fill = gender)) +
+  geom_col(position = "stack") +
+  coord_flip() +
+  labs(x = "Course", y = "Number of students", fill = "Gender") +
+  theme(legend.position = "bottom")
+
+```
+
+<!-- ## Daytime / Nighttime Attendance -->
+
+<!-- ```{r}
 # class schedule for each code
 dn <- c(
     "1" = "Daytime",
@@ -95,7 +133,7 @@ day_night <- df |>
 ggplot(day_night, aes(x=dn, y=n)) +
     geom_col() + 
     labs(x= "Attendance", y="Number of students") 
-```
+``` -->
 
 ## Student demographic
 ### Gender makeup 
@@ -117,6 +155,9 @@ ggplot(gender, aes(x=mf, y=n)) +
     labs(x="Gender", y="Number of students")
 ```
 
+
+
+
 ### Age
 Distribution of the age of enrollment.
 
@@ -135,7 +176,7 @@ kable(age)
 df |>
   ggplot(aes(x = `Age at enrollment`)) +
   geom_histogram(bins= 20) + 
-  labs(x="Age at enrollement", y="Number of students")
+  labs(x="Age at enrollment", y="Number of students")
 ```
 
 ### Students' nationality
