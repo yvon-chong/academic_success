@@ -17,4 +17,7 @@ website:
 format:
   html: default
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> e793256 (updated yaml and add gitignore)
