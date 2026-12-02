@@ -1,5 +1,11 @@
 project:
   title: "academic_success"
+  type: website
 
+website:
+  title: "academic-success"
+
+format:
+  html: default
 
 
