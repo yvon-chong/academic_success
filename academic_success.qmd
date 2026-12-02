@@ -80,7 +80,7 @@ course_enrolled <- data |>
 ggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +
   geom_col() +
   coord_flip() +
-  labs(x = "Course", y = "Number enrolled")
+  labs(x = "Course", y = "Number of students")
 
 ```
 
@@ -100,4 +100,23 @@ day_night <- data |>
 ggplot(day_night, aes(x=yes_no, y=n)) +
     geom_col() + 
     labs(x= "Attendance", y="Number of students") 
+```
+
+## Gender make up of students
+
+```{r}
+mf <- c(
+    "1" = "Male",
+    "0" = "Female"
+)
+
+gender <- data |>
+    count(Gender) |>
+    mutate(
+        mf = unname(mf[as.character(Gender)])
+    )
+
+ggplot(gender, aes(x=mf, y=n)) +
+    geom_col() +
+    labs(x="Gender", y="Number of students")
 ```

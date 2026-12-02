@@ -150,6 +150,7 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#number-of-students-enrolled-in-each-course" id="toc-number-of-students-enrolled-in-each-course" class="nav-link" data-scroll-target="#number-of-students-enrolled-in-each-course">Number of students enrolled in each course</a></li>
   <li><a href="#daytime-nighttime-attendance" id="toc-daytime-nighttime-attendance" class="nav-link" data-scroll-target="#daytime-nighttime-attendance">Daytime / Nighttime Attendance</a></li>
+  <li><a href="#gender-make-up-of-students" id="toc-gender-make-up-of-students" class="nav-link" data-scroll-target="#gender-make-up-of-students">Gender make up of students</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -193,83 +194,7 @@ div.csl-indent {
 <section id="background" class="level3">
 <h3 class="anchored" data-anchor-id="background">Background</h3>
 <p>This data analysis aims to predict students’ dropout and academic success using a <a href="https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success">dataset</a><span class="citation" data-cites="martins2021">(<a href="#ref-martins2021" role="doc-biblioref">Martins et al. 2021</a>)</span> from the UCI Machine Learning Repository collection. This dataset was created from a higher education institution that is acquired form several disjoint databases related to students enrolled in different undergraduate degrees. This dataset includes information known at the time of student enrollment - academic path, demographics, and social-economic factors; and students’ academic performance at the end of the first and second semesters.</p>
-<p>The dataset is comprised of 4424 individual students and contains 36 features. Some features are removed for this analysis since the information is not relevant such the student’s nationality and information pertaining to Portugal’s education system. For this analysis, only the student’s demographic information including if they are taking daytime or evening classes, scholarship holders, or displaced; and their parent’s education level and occupation. Most of the responses will be 1-yes and 0-no, with some numerical codes corresponding to course names, education level and occupations.</p>
-<p>The following features are used for analysis:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 58%">
-<col style="width: 20%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>Marital Status</td>
-<td>1 – single 2 – married 3 – widower 4 – divorced 5 – facto union 6 – legally separated</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Course</td>
-<td>33 - Biofuel Production Technologies 171 - Animation and Multimedia Design 8014 - Social Service (evening attendance) 9003 - Agronomy 9070 - Communication Design 9085 - Veterinary Nursing 9119 - Informatics Engineering 9130 - Equinculture 9147 - Management 9238 - Social Service 9254 - Tourism 9500 - Nursing 9556 - Oral Hygiene 9670 - Advertising and Marketing Management 9773 - Journalism and Communication 9853 - Basic Education 9991 - Management (evening attendance)</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Daytime/evening attendance</td>
-<td>1 – daytime 0 - evening</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Education level</td>
-<td>1 - Secondary education 2 - Higher education - bachelor’s degree 3 - Higher education - degree 4 - Higher education - master’s 5 - Higher education - doctorate 6 - Frequency of higher education 9 - 12th year of schooling - not completed 10 - 11th year of schooling - not completed 12 - Other - 11th year of schooling 14 - 10th year of schooling 15 - 10th year of schooling - not completed 19 - Basic education 3rd cycle (9th/10th/11th year) or equiv. 38 - Basic education 2nd cycle (6th/7th/8th year) or equiv. 39 - Technological specialization course 40 - Higher education - degree (1st cycle) 42 - Professional higher technical course 43 - Higher education - master (2nd cycle)</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Gender</td>
-<td>1 – male 0 – female</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Scholarship holder</td>
-<td>1 – yes 0 – no</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Age of enrollment</td>
-<td>Integer</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Displaced</td>
-<td>1 – yes 0 – no</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>The student’s parents’ education levels and occupations:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 37%">
-<col style="width: 62%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>Mother’s education level</td>
-<td>1 - Secondary Education - 12th Year of Schooling or Eq. 2 - Higher Education - Bachelor’s Degree 3 - Higher Education - Degree 4 - Higher Education - Master’s 5 - Higher Education - Doctorate 6 - Frequency of Higher Education 9 - 12th Year of Schooling - Not Completed 10 - 11th Year of Schooling - Not Completed 11 - 7th Year (Old) 12 - Other - 11th Year of Schooling 14 - 10th Year of Schooling 18 - General commerce course 19 - Basic Education 3rd Cycle (9th/10th/11th Year) or Equiv. 22 - Technical-professional course 26 - 7th year of schooling 27 - 2nd cycle of the general high school course 29 - 9th Year of Schooling - Not Completed 30 - 8th year of schooling 34 - Unknown 35 - Can’t read or write 36 - Can read without having a 4th year of schooling 37 - Basic education 1st cycle (4th/5th year) or equiv. 38 - Basic Education 2nd Cycle (6th/7th/8th Year) or Equiv. 39 - Technological specialization course 40 - Higher education - degree (1st cycle) 41 - Specialized higher studies course 42 - Professional higher technical course 43 - Higher Education - Master (2nd cycle) 44 - Higher Education - Doctorate (3rd cycle)</td>
-</tr>
-<tr class="even">
-<td>Father’s education level</td>
-<td>1 - Secondary Education - 12th Year of Schooling or Eq. 2 - Higher Education - Bachelor’s Degree 3 - Higher Education - Degree 4 - Higher Education - Master’s 5 - Higher Education - Doctorate 6 - Frequency of Higher Education 9 - 12th Year of Schooling - Not Completed 10 - 11th Year of Schooling - Not Completed 11 - 7th Year (Old) 12 - Other - 11th Year of Schooling 13 - 2nd year complementary high school course 14 - 10th Year of Schooling 18 - General commerce course 19 - Basic Education 3rd Cycle (9th/10th/11th Year) or Equiv. 20 - Complementary High School Course 22 - Technical-professional course 25 - Complementary High School Course - not concluded 26 - 7th year of schooling 27 - 2nd cycle of the general high school course 29 - 9th Year of Schooling - Not Completed 30 - 8th year of schooling 31 - General Course of Administration and Commerce 33 - Supplementary Accounting and Administration 34 - Unknown 35 - Can’t read or write 36 - Can read without having a 4th year of schooling 37 - Basic education 1st cycle (4th/5th year) or equiv. 38 - Basic Education 2nd Cycle (6th/7th/8th Year) or Equiv. 39 - Technological specialization course 40 - Higher education - degree (1st cycle) 41 - Specialized higher studies course 42 - Professional higher technical course 43 - Higher Education - Master (2nd cycle) 44 - Higher Education - Doctorate (3rd cycle)</td>
-</tr>
-<tr class="odd">
-<td>Mother’s occupation</td>
-<td>0 - Student 1 - Representatives of the Legislative Power and Executive Bodies, Directors, Directors and Executive Managers 2 - Specialists in Intellectual and Scientific Activities 3 - Intermediate Level Technicians and Professions 4 - Administrative staff 5 - Personal Services, Security and Safety Workers and Sellers 6 - Farmers and Skilled Workers in Agriculture, Fisheries and Forestry 7 - Skilled Workers in Industry, Construction and Craftsmen 8 - Installation and Machine Operators and Assembly Workers 9 - Unskilled Workers 10 - Armed Forces Professions 90 - Other Situation 99 - (blank) 122 - Health professionals 123 - teachers 125 - Specialists in information and communication technologies (ICT) 131 - Intermediate level science and engineering technicians and professions 132 - Technicians and professionals, of intermediate level of health 134 - Intermediate level technicians from legal, social, sports, cultural and similar services 141 - Office workers, secretaries in general and data processing operators 143 - Data, accounting, statistical, financial services and registry-related operators 144 - Other administrative support staff 151 - personal service workers 152 - sellers 153 - Personal care workers and the like 171 - Skilled construction workers and the like, except electricians 173 - Skilled workers in printing, precision instrument manufacturing, jewelers, artisans and the like 175 - Workers in food processing, woodworking, clothing and other industries and crafts 191 - cleaning workers 192 - Unskilled workers in agriculture, animal production, fisheries and forestry 193 - Unskilled workers in extractive industry, construction, manufacturing and transport 194 - Meal preparation assistants</td>
-</tr>
-<tr class="even">
-<td>Father’s occupation</td>
-<td>0 - Student 1 - Representatives of the Legislative Power and Executive Bodies, Directors, Directors and Executive Managers 2 - Specialists in Intellectual and Scientific Activities 3 - Intermediate Level Technicians and Professions 4 - Administrative staff 5 - Personal Services, Security and Safety Workers and Sellers 6 - Farmers and Skilled Workers in Agriculture, Fisheries and Forestry 7 - Skilled Workers in Industry, Construction and Craftsmen 8 - Installation and Machine Operators and Assembly Workers 9 - Unskilled Workers 10 - Armed Forces Professions 90 - Other Situation 99 - (blank) 122 - Health professionals 123 - teachers 125 - Specialists in information and communication technologies (ICT) 131 - Intermediate level science and engineering technicians and professions 132 - Technicians and professionals, of intermediate level of health 134 - Intermediate level technicians from legal, social, sports, cultural and similar services 141 - Office workers, secretaries in general and data processing operators 143 - Data, accounting, statistical, financial services and registry-related operators 144 - Other administrative support staff 151 - personal service workers 152 - sellers 153 - Personal care workers and the like 171 - Skilled construction workers and the like, except electricians 173 - Skilled workers in printing, precision instrument manufacturing, jewelers, artisans and the like 175 - Workers in food processing, woodworking, clothing and other industries and crafts 191 - cleaning workers 192 - Unskilled workers in agriculture, animal production, fisheries and forestry 193 - Unskilled workers in extractive industry, construction, manufacturing and transport 194 - Meal preparation assistants</td>
-</tr>
-</tbody>
-</table>
-<p>First and Semester enrollment information, credits etc (IN PROGRESS)</p>
+<p>The dataset is comprised of 4424 individual students and contains 36 features. Some features are removed for this analysis since the information is not relevant such as the student’s nationality and information pertaining to Portugal’s education system. For this analysis, only the student’s demographic information including if they are taking daytime or evening classes, scholarship holders, or displaced; and their parent’s education level and occupation are used.</p>
 </section>
 <section id="data-exploration" class="level1">
 <h1>Data Exploration</h1>
@@ -311,7 +236,7 @@ div.csl-indent {
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(course_enrolled, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(course_name, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Course"</span>, <span class="at">y =</span> <span class="st">"Number enrolled"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Course"</span>, <span class="at">y =</span> <span class="st">"Number of students"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -345,6 +270,35 @@ div.csl-indent {
 <div>
 <figure class="figure">
 <p><img src="academic_success_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gender-make-up-of-students" class="level2">
+<h2 class="anchored" data-anchor-id="gender-make-up-of-students">Gender make up of students</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mf <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Male"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"0"</span> <span class="ot">=</span> <span class="st">"Female"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>gender <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(Gender) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">mf =</span> <span class="fu">unname</span>(mf[<span class="fu">as.character</span>(Gender)])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gender, <span class="fu">aes</span>(<span class="at">x=</span>mf, <span class="at">y=</span>n)) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x=</span><span class="st">"Gender"</span>, <span class="at">y=</span><span class="st">"Number of students"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="academic_success_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>

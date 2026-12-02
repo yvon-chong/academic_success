@@ -11,7 +11,7 @@
     "href": "academic_success.html#number-of-students-enrolled-in-each-course",
     "title": "Predict Students’ Dropout and Academic Success",
     "section": "Number of students enrolled in each course",
-    "text": "Number of students enrolled in each course\n\n\nCode\n# course names for each code\ncourse_names &lt;- c(\n  \"33\"   = \"Biofuel Production Technologies\",\n  \"171\"  = \"Animation and Multimedia Design\",\n  \"8014\" = \"Social Service (evening attendance)\",\n  \"9003\" = \"Agronomy\",\n  \"9070\" = \"Communication Design\",\n  \"9085\" = \"Veterinary Nursing\",\n  \"9119\" = \"Informatics Engineering\",\n  \"9130\" = \"Equinculture\",\n  \"9147\" = \"Management\",\n  \"9238\" = \"Social Service\",\n  \"9254\" = \"Tourism\",\n  \"9500\" = \"Nursing\",\n  \"9556\" = \"Oral Hygiene\",\n  \"9670\" = \"Advertising and Marketing Management\",\n  \"9773\" = \"Journalism and Communication\",\n  \"9853\" = \"Basic Education\",\n  \"9991\" = \"Management (evening attendance)\"\n)\n\n# number of students enrolled in each course\ncourse_enrolled &lt;- data |&gt;\n  count(Course, name = \"n\") |&gt;\n  mutate(\n    course_name = unname(course_names[as.character(Course)])\n  )\n\n# plot horizontal bar graph \nggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +\n  geom_col() +\n  coord_flip() +\n  labs(x = \"Course\", y = \"Number enrolled\")"
+    "text": "Number of students enrolled in each course\n\n\nCode\n# course names for each code\ncourse_names &lt;- c(\n  \"33\"   = \"Biofuel Production Technologies\",\n  \"171\"  = \"Animation and Multimedia Design\",\n  \"8014\" = \"Social Service (evening attendance)\",\n  \"9003\" = \"Agronomy\",\n  \"9070\" = \"Communication Design\",\n  \"9085\" = \"Veterinary Nursing\",\n  \"9119\" = \"Informatics Engineering\",\n  \"9130\" = \"Equinculture\",\n  \"9147\" = \"Management\",\n  \"9238\" = \"Social Service\",\n  \"9254\" = \"Tourism\",\n  \"9500\" = \"Nursing\",\n  \"9556\" = \"Oral Hygiene\",\n  \"9670\" = \"Advertising and Marketing Management\",\n  \"9773\" = \"Journalism and Communication\",\n  \"9853\" = \"Basic Education\",\n  \"9991\" = \"Management (evening attendance)\"\n)\n\n# number of students enrolled in each course\ncourse_enrolled &lt;- data |&gt;\n  count(Course, name = \"n\") |&gt;\n  mutate(\n    course_name = unname(course_names[as.character(Course)])\n  )\n\n# plot horizontal bar graph \nggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +\n  geom_col() +\n  coord_flip() +\n  labs(x = \"Course\", y = \"Number of students\")"
   },
   {
     "objectID": "academic_success.html#daytime-nighttime-attendance",
@@ -19,5 +19,12 @@
     "title": "Predict Students’ Dropout and Academic Success",
     "section": "Daytime / Nighttime Attendance",
     "text": "Daytime / Nighttime Attendance\n\n\nCode\nyes_no &lt;- c(\n    \"1\" = \"Daytime\",\n    \"0\" = \"Evening\"\n)\nday_night &lt;- data |&gt;\n    count(`Daytime/evening attendance`) |&gt;\n    mutate(\n        yes_no = unname(yes_no[as.character(`Daytime/evening attendance`)])\n    )\n\nggplot(day_night, aes(x=yes_no, y=n)) +\n    geom_col() + \n    labs(x= \"Attendance\", y=\"Number of students\")"
+  },
+  {
+    "objectID": "academic_success.html#gender-make-up-of-students",
+    "href": "academic_success.html#gender-make-up-of-students",
+    "title": "Predict Students’ Dropout and Academic Success",
+    "section": "Gender make up of students",
+    "text": "Gender make up of students\n\n\nCode\nmf &lt;- c(\n    \"1\" = \"Male\",\n    \"0\" = \"Female\"\n)\n\ngender &lt;- data |&gt;\n    count(Gender) |&gt;\n    mutate(\n        mf = unname(mf[as.character(Gender)])\n    )\n\nggplot(gender, aes(x=mf, y=n)) +\n    geom_col() +\n    labs(x=\"Gender\", y=\"Number of students\")"
   }
 ]

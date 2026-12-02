@@ -1,15 +1,6 @@
 project:
   title: "Predict Students' Dropout and Academic Success"
   type: website
-<<<<<<< HEAD
-=======
-
-website:
-  title: "academic-success"
-
-format:
-  html: default
->>>>>>> 936cbb9 (update yaml file to include website)
 
 website:
   title: "Predict Students' Dropout and Academic Success"
@@ -17,7 +8,3 @@ website:
 format:
   html: default
 
-<<<<<<< HEAD
-
-=======
->>>>>>> e793256 (updated yaml and add gitignore)
