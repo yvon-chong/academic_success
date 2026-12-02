@@ -134,7 +134,7 @@ kable(age)
 ```{r}
 df |>
   ggplot(aes(x = `Age at enrollment`)) +
-  geom_histogram() + 
+  geom_histogram(bins= 20) + 
   labs(x="Age at enrollement", y="Number of students")
 ```
 

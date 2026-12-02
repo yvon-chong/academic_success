@@ -153,8 +153,8 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#gender-makeup" id="toc-gender-makeup" class="nav-link" data-scroll-target="#gender-makeup">Gender makeup</a></li>
   <li><a href="#age" id="toc-age" class="nav-link" data-scroll-target="#age">Age</a></li>
-  </ul></li>
   <li><a href="#students-nationality" id="toc-students-nationality" class="nav-link" data-scroll-target="#students-nationality">Students’ nationality</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -349,12 +349,9 @@ div.csl-indent {
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Age at enrollment</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins=</span> <span class="dv">20</span>) <span class="sc">+</span> </span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">"Age at enrollement"</span>, <span class="at">y=</span><span class="st">"Number of students"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stderr">
-<pre><code>`stat_bin()` using `bins = 30`. Pick better value with `binwidth`.</code></pre>
-</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -364,31 +361,30 @@ div.csl-indent {
 </div>
 </div>
 </section>
-</section>
-<section id="students-nationality" class="level2">
-<h2 class="anchored" data-anchor-id="students-nationality">Students’ nationality</h2>
+<section id="students-nationality" class="level3">
+<h3 class="anchored" data-anchor-id="students-nationality">Students’ nationality</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of students per country. Note: English is changed to United Kingdom</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>nationality <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(Nacionality, <span class="at">name=</span><span class="st">"students"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">code =</span> <span class="fu">as.character</span>(Nacionality),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">country =</span> <span class="fu">c</span>(</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Portugal"</span>, <span class="st">"2"</span> <span class="ot">=</span> <span class="st">"Germany"</span>, <span class="st">"6"</span> <span class="ot">=</span> <span class="st">"Spain"</span>,</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"11"</span> <span class="ot">=</span> <span class="st">"Italy"</span>, <span class="st">"13"</span> <span class="ot">=</span> <span class="st">"Netherlands"</span>, <span class="st">"14"</span> <span class="ot">=</span> <span class="st">"United Kingdom"</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"17"</span> <span class="ot">=</span> <span class="st">"Lithuania"</span>, <span class="st">"21"</span> <span class="ot">=</span> <span class="st">"Angola"</span>, <span class="st">"22"</span> <span class="ot">=</span> <span class="st">"Cape Verde"</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"24"</span> <span class="ot">=</span> <span class="st">"Guinea"</span>, <span class="st">"25"</span> <span class="ot">=</span> <span class="st">"Mozambique"</span>,</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"26"</span> <span class="ot">=</span> <span class="st">"Sao Tome and Principe"</span>, <span class="st">"32"</span> <span class="ot">=</span> <span class="st">"Turkey"</span>,</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"41"</span> <span class="ot">=</span> <span class="st">"Brazil"</span>, <span class="st">"62"</span> <span class="ot">=</span> <span class="st">"Romania"</span>, <span class="st">"100"</span> <span class="ot">=</span> <span class="st">"Moldova"</span>,</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"101"</span> <span class="ot">=</span> <span class="st">"Mexico"</span>, <span class="st">"103"</span> <span class="ot">=</span> <span class="st">"Ukraine"</span>, <span class="st">"105"</span> <span class="ot">=</span> <span class="st">"Russia"</span>,</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"108"</span> <span class="ot">=</span> <span class="st">"Cuba"</span>, <span class="st">"109"</span> <span class="ot">=</span> <span class="st">"Colombia"</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        )[code]</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(country) <span class="sc">|&gt;</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">students =</span> <span class="fu">sum</span>(students), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(nationality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of students per country. Note: English is changed to United Kingdom</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>nationality <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(Nacionality, <span class="at">name=</span><span class="st">"students"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">code =</span> <span class="fu">as.character</span>(Nacionality),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">country =</span> <span class="fu">c</span>(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"Portugal"</span>, <span class="st">"2"</span> <span class="ot">=</span> <span class="st">"Germany"</span>, <span class="st">"6"</span> <span class="ot">=</span> <span class="st">"Spain"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"11"</span> <span class="ot">=</span> <span class="st">"Italy"</span>, <span class="st">"13"</span> <span class="ot">=</span> <span class="st">"Netherlands"</span>, <span class="st">"14"</span> <span class="ot">=</span> <span class="st">"United Kingdom"</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"17"</span> <span class="ot">=</span> <span class="st">"Lithuania"</span>, <span class="st">"21"</span> <span class="ot">=</span> <span class="st">"Angola"</span>, <span class="st">"22"</span> <span class="ot">=</span> <span class="st">"Cape Verde"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"24"</span> <span class="ot">=</span> <span class="st">"Guinea"</span>, <span class="st">"25"</span> <span class="ot">=</span> <span class="st">"Mozambique"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"26"</span> <span class="ot">=</span> <span class="st">"Sao Tome and Principe"</span>, <span class="st">"32"</span> <span class="ot">=</span> <span class="st">"Turkey"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"41"</span> <span class="ot">=</span> <span class="st">"Brazil"</span>, <span class="st">"62"</span> <span class="ot">=</span> <span class="st">"Romania"</span>, <span class="st">"100"</span> <span class="ot">=</span> <span class="st">"Moldova"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"101"</span> <span class="ot">=</span> <span class="st">"Mexico"</span>, <span class="st">"103"</span> <span class="ot">=</span> <span class="st">"Ukraine"</span>, <span class="st">"105"</span> <span class="ot">=</span> <span class="st">"Russia"</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"108"</span> <span class="ot">=</span> <span class="st">"Cuba"</span>, <span class="st">"109"</span> <span class="ot">=</span> <span class="st">"Colombia"</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        )[code]</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(country) <span class="sc">|&gt;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">students =</span> <span class="fu">sum</span>(students), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(nationality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -490,23 +486,23 @@ div.csl-indent {
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rworldmap)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">capture.output</span>(</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  mapped <span class="ot">&lt;-</span> <span class="fu">joinCountryData2Map</span>(</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    nationality,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">joinCode =</span> <span class="st">"NAME"</span>,</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">nameJoinColumn =</span> <span class="st">"country"</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressWarnings</span>(</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mapCountryData</span>(</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    mapped, </span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">nameColumnToPlot =</span> <span class="st">"students"</span>,</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapTitle =</span> <span class="st">"Nationality of students"</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rworldmap)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">capture.output</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  mapped <span class="ot">&lt;-</span> <span class="fu">joinCountryData2Map</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    nationality,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">joinCode =</span> <span class="st">"NAME"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">nameJoinColumn =</span> <span class="st">"country"</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressWarnings</span>(</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mapCountryData</span>(</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    mapped, </span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">nameColumnToPlot =</span> <span class="st">"students"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapTitle =</span> <span class="st">"Nationality of students"</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -519,6 +515,7 @@ div.csl-indent {
 
 
 
+</section>
 </section>
 </section>
 
