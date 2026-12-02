@@ -1,6 +1,15 @@
 project:
   title: "academic_success"
   type: website
+<<<<<<< HEAD
+=======
+
+website:
+  title: "academic-success"
+
+format:
+  html: default
+>>>>>>> 936cbb9 (update yaml file to include website)
 
 website:
   title: "academic-success"
