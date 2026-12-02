@@ -102,7 +102,7 @@ ggplot(day_night, aes(x=yes_no, y=n)) +
     labs(x= "Attendance", y="Number of students") 
 ```
 
-## Gender make up of students
+## Gender makeup of students
 
 ```{r}
 mf <- c(
