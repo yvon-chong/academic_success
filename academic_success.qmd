@@ -138,7 +138,7 @@ df |>
   labs(x="Age at enrollement", y="Number of students")
 ```
 
-## Students' nationality
+### Students' nationality
 ```{r}
 # Number of students per country. Note: English is changed to United Kingdom
 nationality <- df |>
