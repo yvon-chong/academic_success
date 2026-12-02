@@ -8,14 +8,9 @@ format:
         code-fold: true
 bibliography: references.bib
 ---
-
-### Author
-
-Yvon Chong
-
 ### Abstract
 
-(IN PROGRESS)
+(THIS IS A WORK IN PROGRESS)
 
 ### Background
 
@@ -27,18 +22,17 @@ The dataset is comprised of 4424 individual students and contains 36 features. S
 #| include: false
 library(tidyverse)
 library(ggplot2)
-library(dplyr)
+library(knitr)
 ```
 
 ```{r}
 #| include: false
-data <- read_csv2("data.csv")
-data <- data
+df <- read_csv2("data.csv")
 ```
 
 ```{r}
 #| include: false
-names(data)
+glimpse(df)
 ```
 
 # Data Exploration
@@ -70,7 +64,7 @@ course_names <- c(
 )
 
 # number of students enrolled in each course
-course_enrolled <- data |>
+course_enrolled <- df |>
   count(Course, name = "n") |>
   mutate(
     course_name = unname(course_names[as.character(Course)])
@@ -87,30 +81,32 @@ ggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +
 ## Daytime / Nighttime Attendance
 
 ```{r}
-yes_no <- c(
+# class schedule for each code
+dn <- c(
     "1" = "Daytime",
     "0" = "Evening"
 )
-day_night <- data |>
+day_night <- df |>
     count(`Daytime/evening attendance`) |>
     mutate(
-        yes_no = unname(yes_no[as.character(`Daytime/evening attendance`)])
+        dn = unname(dn[as.character(`Daytime/evening attendance`)])
     )
 
-ggplot(day_night, aes(x=yes_no, y=n)) +
+ggplot(day_night, aes(x=dn, y=n)) +
     geom_col() + 
     labs(x= "Attendance", y="Number of students") 
 ```
 
-## Gender makeup of students
-
+## Student demographic
+### Gender makeup 
 ```{r}
+# gender denotion for each code
 mf <- c(
     "1" = "Male",
     "0" = "Female"
 )
 
-gender <- data |>
+gender <- df |>
     count(Gender) |>
     mutate(
         mf = unname(mf[as.character(Gender)])
@@ -119,4 +115,69 @@ gender <- data |>
 ggplot(gender, aes(x=mf, y=n)) +
     geom_col() +
     labs(x="Gender", y="Number of students")
+```
+
+### Age
+Distribution of the age of enrollment.
+
+```{r}
+age <- df |>
+  summarize(
+    mean = mean(`Age at enrollment`),
+    median = median(`Age at enrollment`),
+    minimum = min(`Age at enrollment`),
+    maximum = max(`Age at enrollment`)
+  )
+kable(age)
+```
+
+```{r}
+df |>
+  ggplot(aes(x = `Age at enrollment`)) +
+  geom_histogram() + 
+  labs(x="Age at enrollement", y="Number of students")
+```
+
+## Students' nationality
+```{r}
+# Number of students per country. Note: English is changed to United Kingdom
+nationality <- df |>
+    count(Nacionality, name="students") |>
+    mutate(
+        code = as.character(Nacionality),
+        country = c(
+        "1" = "Portugal", "2" = "Germany", "6" = "Spain",
+        "11" = "Italy", "13" = "Netherlands", "14" = "United Kingdom",
+        "17" = "Lithuania", "21" = "Angola", "22" = "Cape Verde",
+        "24" = "Guinea", "25" = "Mozambique",
+        "26" = "Sao Tome and Principe", "32" = "Turkey",
+        "41" = "Brazil", "62" = "Romania", "100" = "Moldova",
+        "101" = "Mexico", "103" = "Ukraine", "105" = "Russia",
+        "108" = "Cuba", "109" = "Colombia"
+        )[code]
+    ) |>
+    group_by(country) |>
+    summarize(students = sum(students), .groups = "drop")
+kable(nationality)
+```
+
+
+```{r, message=FALSE, warning=FALSE}
+library(rworldmap)
+library(leaflet)
+
+invisible(capture.output(
+  mapped <- joinCountryData2Map(
+    nationality,
+    joinCode = "NAME",
+    nameJoinColumn = "country"
+  )
+))
+
+suppressWarnings(
+  mapCountryData(
+    mapped, 
+    nameColumnToPlot = "students",
+    mapTitle = "Nationality of students"
+))
 ```

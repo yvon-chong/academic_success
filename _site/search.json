@@ -4,27 +4,34 @@
     "href": "academic_success.html",
     "title": "Predict Students’ Dropout and Academic Success",
     "section": "",
-    "text": "Yvon Chong"
+    "text": "(THIS IS A WORK IN PROGRESS)"
   },
   {
     "objectID": "academic_success.html#number-of-students-enrolled-in-each-course",
     "href": "academic_success.html#number-of-students-enrolled-in-each-course",
     "title": "Predict Students’ Dropout and Academic Success",
     "section": "Number of students enrolled in each course",
-    "text": "Number of students enrolled in each course\n\n\nCode\n# course names for each code\ncourse_names &lt;- c(\n  \"33\"   = \"Biofuel Production Technologies\",\n  \"171\"  = \"Animation and Multimedia Design\",\n  \"8014\" = \"Social Service (evening attendance)\",\n  \"9003\" = \"Agronomy\",\n  \"9070\" = \"Communication Design\",\n  \"9085\" = \"Veterinary Nursing\",\n  \"9119\" = \"Informatics Engineering\",\n  \"9130\" = \"Equinculture\",\n  \"9147\" = \"Management\",\n  \"9238\" = \"Social Service\",\n  \"9254\" = \"Tourism\",\n  \"9500\" = \"Nursing\",\n  \"9556\" = \"Oral Hygiene\",\n  \"9670\" = \"Advertising and Marketing Management\",\n  \"9773\" = \"Journalism and Communication\",\n  \"9853\" = \"Basic Education\",\n  \"9991\" = \"Management (evening attendance)\"\n)\n\n# number of students enrolled in each course\ncourse_enrolled &lt;- data |&gt;\n  count(Course, name = \"n\") |&gt;\n  mutate(\n    course_name = unname(course_names[as.character(Course)])\n  )\n\n# plot horizontal bar graph \nggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +\n  geom_col() +\n  coord_flip() +\n  labs(x = \"Course\", y = \"Number of students\")"
+    "text": "Number of students enrolled in each course\n\n\nCode\n# course names for each code\ncourse_names &lt;- c(\n  \"33\"   = \"Biofuel Production Technologies\",\n  \"171\"  = \"Animation and Multimedia Design\",\n  \"8014\" = \"Social Service (evening attendance)\",\n  \"9003\" = \"Agronomy\",\n  \"9070\" = \"Communication Design\",\n  \"9085\" = \"Veterinary Nursing\",\n  \"9119\" = \"Informatics Engineering\",\n  \"9130\" = \"Equinculture\",\n  \"9147\" = \"Management\",\n  \"9238\" = \"Social Service\",\n  \"9254\" = \"Tourism\",\n  \"9500\" = \"Nursing\",\n  \"9556\" = \"Oral Hygiene\",\n  \"9670\" = \"Advertising and Marketing Management\",\n  \"9773\" = \"Journalism and Communication\",\n  \"9853\" = \"Basic Education\",\n  \"9991\" = \"Management (evening attendance)\"\n)\n\n# number of students enrolled in each course\ncourse_enrolled &lt;- df |&gt;\n  count(Course, name = \"n\") |&gt;\n  mutate(\n    course_name = unname(course_names[as.character(Course)])\n  )\n\n# plot horizontal bar graph \nggplot(course_enrolled, aes(x = reorder(course_name, n), y = n)) +\n  geom_col() +\n  coord_flip() +\n  labs(x = \"Course\", y = \"Number of students\")"
   },
   {
     "objectID": "academic_success.html#daytime-nighttime-attendance",
     "href": "academic_success.html#daytime-nighttime-attendance",
     "title": "Predict Students’ Dropout and Academic Success",
     "section": "Daytime / Nighttime Attendance",
-    "text": "Daytime / Nighttime Attendance\n\n\nCode\nyes_no &lt;- c(\n    \"1\" = \"Daytime\",\n    \"0\" = \"Evening\"\n)\nday_night &lt;- data |&gt;\n    count(`Daytime/evening attendance`) |&gt;\n    mutate(\n        yes_no = unname(yes_no[as.character(`Daytime/evening attendance`)])\n    )\n\nggplot(day_night, aes(x=yes_no, y=n)) +\n    geom_col() + \n    labs(x= \"Attendance\", y=\"Number of students\")"
+    "text": "Daytime / Nighttime Attendance\n\n\nCode\n# class schedule for each code\ndn &lt;- c(\n    \"1\" = \"Daytime\",\n    \"0\" = \"Evening\"\n)\nday_night &lt;- df |&gt;\n    count(`Daytime/evening attendance`) |&gt;\n    mutate(\n        dn = unname(dn[as.character(`Daytime/evening attendance`)])\n    )\n\nggplot(day_night, aes(x=dn, y=n)) +\n    geom_col() + \n    labs(x= \"Attendance\", y=\"Number of students\")"
   },
   {
-    "objectID": "academic_success.html#gender-makeup-of-students",
-    "href": "academic_success.html#gender-makeup-of-students",
+    "objectID": "academic_success.html#student-demographic",
+    "href": "academic_success.html#student-demographic",
     "title": "Predict Students’ Dropout and Academic Success",
-    "section": "Gender makeup of students",
-    "text": "Gender makeup of students\n\n\nCode\nmf &lt;- c(\n    \"1\" = \"Male\",\n    \"0\" = \"Female\"\n)\n\ngender &lt;- data |&gt;\n    count(Gender) |&gt;\n    mutate(\n        mf = unname(mf[as.character(Gender)])\n    )\n\nggplot(gender, aes(x=mf, y=n)) +\n    geom_col() +\n    labs(x=\"Gender\", y=\"Number of students\")"
+    "section": "Student demographic",
+    "text": "Student demographic\n\nGender makeup\n\n\nCode\n# gender denotion for each code\nmf &lt;- c(\n    \"1\" = \"Male\",\n    \"0\" = \"Female\"\n)\n\ngender &lt;- df |&gt;\n    count(Gender) |&gt;\n    mutate(\n        mf = unname(mf[as.character(Gender)])\n    )\n\nggplot(gender, aes(x=mf, y=n)) +\n    geom_col() +\n    labs(x=\"Gender\", y=\"Number of students\")\n\n\n\n\n\n\n\n\n\n\n\nAge\nDistribution of the age of enrollment.\n\n\nCode\nage &lt;- df |&gt;\n  summarize(\n    mean = mean(`Age at enrollment`),\n    median = median(`Age at enrollment`),\n    minimum = min(`Age at enrollment`),\n    maximum = max(`Age at enrollment`)\n  )\nkable(age)\n\n\n\n\n\nmean\nmedian\nminimum\nmaximum\n\n\n\n\n23.26514\n20\n17\n70\n\n\n\n\n\n\n\nCode\ndf |&gt;\n  ggplot(aes(x = `Age at enrollment`)) +\n  geom_histogram() + \n  labs(x=\"Age at enrollement\", y=\"Number of students\")\n\n\n`stat_bin()` using `bins = 30`. Pick better value with `binwidth`."
+  },
+  {
+    "objectID": "academic_success.html#students-nationality",
+    "href": "academic_success.html#students-nationality",
+    "title": "Predict Students’ Dropout and Academic Success",
+    "section": "Students’ nationality",
+    "text": "Students’ nationality\n\n\nCode\n# Number of students per country. Note: English is changed to United Kingdom\nnationality &lt;- df |&gt;\n    count(Nacionality, name=\"students\") |&gt;\n    mutate(\n        code = as.character(Nacionality),\n        country = c(\n        \"1\" = \"Portugal\", \"2\" = \"Germany\", \"6\" = \"Spain\",\n        \"11\" = \"Italy\", \"13\" = \"Netherlands\", \"14\" = \"United Kingdom\",\n        \"17\" = \"Lithuania\", \"21\" = \"Angola\", \"22\" = \"Cape Verde\",\n        \"24\" = \"Guinea\", \"25\" = \"Mozambique\",\n        \"26\" = \"Sao Tome and Principe\", \"32\" = \"Turkey\",\n        \"41\" = \"Brazil\", \"62\" = \"Romania\", \"100\" = \"Moldova\",\n        \"101\" = \"Mexico\", \"103\" = \"Ukraine\", \"105\" = \"Russia\",\n        \"108\" = \"Cuba\", \"109\" = \"Colombia\"\n        )[code]\n    ) |&gt;\n    group_by(country) |&gt;\n    summarize(students = sum(students), .groups = \"drop\")\nkable(nationality)\n\n\n\n\n\ncountry\nstudents\n\n\n\n\nAngola\n2\n\n\nBrazil\n38\n\n\nCape Verde\n13\n\n\nColombia\n1\n\n\nCuba\n1\n\n\nGermany\n2\n\n\nGuinea\n5\n\n\nItaly\n3\n\n\nLithuania\n1\n\n\nMexico\n2\n\n\nMoldova\n3\n\n\nMozambique\n2\n\n\nNetherlands\n1\n\n\nPortugal\n4314\n\n\nRomania\n2\n\n\nRussia\n2\n\n\nSao Tome and Principe\n14\n\n\nSpain\n13\n\n\nTurkey\n1\n\n\nUkraine\n3\n\n\nUnited Kingdom\n1\n\n\n\n\n\n\n\nCode\nlibrary(rworldmap)\nlibrary(leaflet)\n\ninvisible(capture.output(\n  mapped &lt;- joinCountryData2Map(\n    nationality,\n    joinCode = \"NAME\",\n    nameJoinColumn = \"country\"\n  )\n))\n\nsuppressWarnings(\n  mapCountryData(\n    mapped, \n    nameColumnToPlot = \"students\",\n    mapTitle = \"Nationality of students\"\n))"
   }
 ]
